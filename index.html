@@ -427,7 +427,7 @@ body.expanded #returnBook,body.wide #returnBook,#cinema:fullscreen #returnBook{d
 
 </style>
 <script src="hls.light.min.js" defer></script>
-<link rel="preload" as="image" href="paper/cat.webp?v=3f20c2e00a"><link rel="preload" as="image" href="paper/p-hello.webp?v=bf3cc3dbdb"><link rel="preload" as="image" href="paper/cat-cat.webp?v=220c18b683">
+<link rel="preload" as="image" href="paper/cross.webp?v=3c78e2a885"><link rel="preload" as="image" href="paper/p-hello.webp?v=bf3cc3dbdb"><link rel="preload" as="image" href="paper/cross-cab.webp?v=e5da1deeaa">
 </head>
 <body class="reading"><noscript><p>请用支持 JavaScript 的浏览器打开互动纸艺书。</p></noscript>
 <svg xmlns="http://www.w3.org/2000/svg" height="0" width="0" aria-hidden="true" style="position:absolute">
@@ -468,7 +468,7 @@ body.expanded #returnBook,body.wide #returnBook,#cinema:fullscreen #returnBook{d
   <div class="booktools">
    <button id="music" aria-label="关闭音乐" aria-pressed="true" title="关闭音乐"><svg><use href="#sound"/></svg></button>
    <button id="theFull" aria-label="全屏看纸艺书" title="全屏"><svg><use href="#large"/></svg></button>
-   <button class="scene-link" id="fromHere" title="从这一站开始放映"><svg><use href="#play"/></svg>看这段<small>00:24</small></button>
+   <button class="scene-link" id="fromHere" title="从这一站开始放映"><svg><use href="#play"/></svg>看这段<small>00:06</small></button>
    <button id="goMovie" title="有声放映四分钟短片"><svg><use href="#play"/></svg><span>看全片</span></button>
   </div>
  </header>
@@ -485,11 +485,11 @@ body.expanded #returnBook,body.wide #returnBook,#cinema:fullscreen #returnBook{d
  </div>
  <div class="below">
   <div class="stamp">
-   <button id="openMap" aria-label="打开地点目录"><svg><use href="#pages"/></svg><span>选地点</span><small id="stopno">04 / 28</small></button>
+   <button id="openMap" aria-label="打开地点目录"><svg><use href="#pages"/></svg><span>选地点</span><small id="stopno">01 / 28</small></button>
   </div>
   <nav aria-label="翻到其他地点">
    <button id="goPrev" class="leaf" aria-label="上一站" title="上一站"><svg><use href="#igo"/></svg></button>
-   <div id="where" aria-live="polite"><small id="district">第一天 · 汝矣岛</small><h2 id="placename">现代百货</h2></div>
+   <div id="where" aria-live="polite"><small id="district">第一天 · 清潭洞</small><h2 id="placename">独栋商店街</h2></div>
    <button id="goNext" class="leaf" aria-label="下一站" title="下一站"><svg><use href="#igo"/></svg></button>
   </nav>
   <div class="photoTools">
@@ -501,7 +501,7 @@ body.expanded #returnBook,body.wide #returnBook,#cinema:fullscreen #returnBook{d
  <div class="touchbelt">
   <div id="cast"></div>
   <div id="poi"></div>
-  <div class="ribbon-link"><i></i><button class="scene-link" id="fromTouch"><svg><use href="#play"/></svg>看这段动画<small>00:24</small></button><i></i></div>
+  <div class="ribbon-link"><i></i><button class="scene-link" id="fromTouch"><svg><use href="#play"/></svg>看这段动画<small>00:06</small></button><i></i></div>
  </div>
 </div>
 <dialog id="atlas" class="popup" aria-labelledby="navtitle">
@@ -516,6 +516,7 @@ body.expanded #returnBook,body.wide #returnBook,#cinema:fullscreen #returnBook{d
 </dialog>
 <audio id="tune" preload="none" loop></audio>
 </div>
+
 <main aria-label="四分钟短片">
 <header class="top" id="movieTop">
  <div class="crest"><svg><use href="#festoon"/></svg><h1>首尔圣诞考察手记</h1></div>
@@ -969,7 +970,7 @@ stop('screen','明洞','新世界百货大屏',232,
  [1003,1073,186,1744],
  [['ribbon','拆开红丝带',494,483,134,300,777,765],['cinema','切换大屏画面',1104,438,779,262,1800,759],['fireworks','点燃夜空烟花',1451,178,11,0,1919,302]],'silk tripod goods');
 const BY=Object.fromEntries(route.map(a=>[a.id,a])), names={A:'老板',Z:'总监',M:'我',K:'柯柯',D:'同学'}, paint={A:'#ff9499',Z:'#86bcff',M:'#f87668',K:'#a9e3da',D:'#ffd8b7'};
-const HOME='cat';
+const HOME=route[0].id;
 
 const $=id=>document.getElementById(id),stage=$('stage'),sheet=$('book'),canvas=$('scene'),g=canvas.getContext('2d',{alpha:false}),art=new Map(),wip=new Map(),pin=new Set(),quiet=matchMedia('(prefers-reduced-motion: reduce)'),W=1920,H=1080,TAU=2*Math.PI;
 const min=Math.min,max=Math.max,abs=Math.abs,cos=Math.cos,sin=Math.sin,pow=Math.pow,clamp=(v,a=0,b=1)=>min(b,max(a,v)),L=(a,b,p)=>a+(b-a)*p,S=p=>p*p*(3-2*p),E=(a,b,p)=>S(clamp((p-a)/(b-a))),arc=(v)=>sin(clamp(v)*Math.PI),pulse=(t,l,r,d=.18)=>t<l||t>r?0:E(l,l+d,t)*E(r,r-d,t),hash=k=>{const x=sin(k*82.2289+83.34)*76927.774;return x-Math.floor(x)};
@@ -2901,7 +2902,7 @@ function returnToBook(){
  document.body.classList.add('reading');window.scrollTo(0,0);
  if(!active&&!pending){
   let room=route.filter(a=>a.at<=second+1).at(-1);
-  openScene(second>2?room?.id||'cross':HOME)
+  openScene(second>2?room?.id||HOME:HOME)
  }else wake();
  soundOn();arrangeTips(.14);$('goMovie').focus({preventScroll:true})
 }
